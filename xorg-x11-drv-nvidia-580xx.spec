@@ -25,7 +25,7 @@ Provides:        xorg-x11-drv-nvidia-580xx%{-s*} = %{?epoch}:%{version} \
 Obsoletes:       xorg-x11-drv-nvidia-580xx%{-s*} < %{?epoch}:%{version} \
 Conflicts:       xorg-x11-drv-nvidia-340xx%{-s*} \
 Conflicts:       xorg-x11-drv-nvidia-390xx%{-s*} \
-Conflicts:       xorg-x11-drv-nvidia-470xx%{-s*}
+Conflicts:       xorg-x11-drv-nvidia-470xx%{-s*} \
 Conflicts:       xorg-x11-drv-nvidia%{-s*}
 
 Name:            xorg-x11-drv-%{_nvidia_serie}
@@ -160,7 +160,7 @@ Provides:        nvidia-drivers%{?_isa} = %{?epoch}:%{version}-100
 Provides:        nvidia-open = %{?epoch}:%{version}-100
 Provides:        nvidia-open%{?_isa} = %{?epoch}:%{version}-100
 Provides:        nvidia-open-%(echo %{version} | cut -f 1 -d .) = %{version}
-Provides:        nvidia-open-570 = %{version}
+Provides:        nvidia-open-580 = %{version}
 %{nv_serie_provide_conflict -s -cuda}
 
 %description cuda
