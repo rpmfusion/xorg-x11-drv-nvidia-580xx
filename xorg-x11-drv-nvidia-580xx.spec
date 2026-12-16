@@ -31,7 +31,7 @@ Conflicts:       xorg-x11-drv-nvidia%{-s*}
 Name:            xorg-x11-drv-%{_nvidia_serie}
 Epoch:           3
 Version:         580.196.07
-Release:         2%{?dist}
+Release:         3%{?dist}
 Summary:         NVIDIA's 580xx proprietary display driver for NVIDIA graphic cards
 
 License:         Redistributable, no modification permitted
@@ -675,6 +675,9 @@ fi ||:
 %endif
 
 %changelog
+* Wed Dec 16 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-3
+- Provide obsolete and conflicts globally
+
 * Mon Nov 16 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-2
 - Fixes and improvements to "Provide proper conflicts on more subpackages"
 
