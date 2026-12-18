@@ -79,23 +79,12 @@ Requires:        %{_nvidia_serie}-kmod >= %{?epoch}:%{version}
 Requires:        %{name}-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 
 Obsoletes:       %{_nvidia_serie}-kmod < %{?epoch}:%{version}
-Conflicts:       %{_nvidia_serie}-kmod-common > %{?epoch}:%{version}
 Provides:        %{_nvidia_serie}-kmod-common = %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
-Conflicts:       nvidia-340xx-kmod-common
-Conflicts:       nvidia-390xx-kmod-common
-Conflicts:       nvidia-470xx-kmod-common
-Conflicts:       nvidia-kmod-common
 # Support nvidia-open-kmod
 Obsoletes:       %{_nvidia_serie}-open-kmod < %{?epoch}:%{version}
-Conflicts:       %{_nvidia_serie}-open-kmod-common > %{?epoch}:%{version}
 Provides:        %{_nvidia_serie}-open-kmod-common = %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-open-kmod-common < %{?epoch}:%{version}
-Conflicts:       nvidia-340xx-open-kmod-common
-Conflicts:       nvidia-390xx-open-kmod-common
-Conflicts:       nvidia-470xx-open-kmod-common
-Conflicts:       nvidia-open-kmod-common
-
 %{nv_serie_provide_conflict}
 
 %global         __provides_exclude ^(lib.*GL.*\\.so.*)$
@@ -689,6 +678,7 @@ fi ||:
 %changelog
 * Fri Dec 18 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-4
 - Provide obsolete and conflicts for %%{_nvidia_serie}-kmod-common
+- Keep only the version-restricted Obsoletes: open-kmod.
 
 * Wed Dec 16 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-3
 - Provide obsolete and conflicts globally
