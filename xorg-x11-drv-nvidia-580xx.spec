@@ -75,9 +75,9 @@ Requires:         (%{name}-xorg-libs%{?_isa} = %{?epoch}:%{version}-%{release} i
 Requires:         (%{name}-cuda = %{?epoch}:%{version}-%{release} if cuda)
 Requires:         (%{name}-cuda = %{?epoch}:%{version}-%{release} if cuda-toolkit)
 
-Requires:        %{_nvidia_serie}-kmod >= %{?epoch}:%{version}
 Requires:        %{name}-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 
+Requires:        %{_nvidia_serie}-kmod >= %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-kmod < %{?epoch}:%{version}
 Provides:        %{_nvidia_serie}-kmod-common = %{?epoch}:%{version}
 Obsoletes:       %{_nvidia_serie}-kmod-common < %{?epoch}:%{version}
@@ -679,6 +679,7 @@ fi ||:
 * Fri Dec 18 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-4
 - Provide obsolete and conflicts for %%{_nvidia_serie}-kmod-common
 - Keep only the version-restricted Obsoletes: open-kmod.
+- Improve spec file organization
 
 * Wed Dec 16 2026 Sérgio Basto <sergio@serjux.com> - 3:580.196.07-3
 - Provide obsolete and conflicts globally
