@@ -32,7 +32,7 @@ Name:            xorg-x11-drv-%{_nvidia_serie}
 Epoch:           3
 Version:         580.196.07
 Release:         4%{?dist}
-Summary:         NVIDIA's 580xx proprietary display driver for NVIDIA graphic cards
+Summary:         NVIDIA's proprietary 580xx series display driver for NVIDIA graphic cards
 
 License:         Redistributable, no modification permitted
 URL:             https://www.nvidia.com/
@@ -181,8 +181,6 @@ This package provides the CUDA driver libraries.
 
 %package kmodsrc
 Summary:         %{name} kernel module source code
-Provides:        xorg-x11-drv-nvidia-kmodsrc = %{?epoch}:%{version}
-Obsoletes:       xorg-x11-drv-nvidia-kmodsrc < %{?epoch}:%{version}
 
 %description kmodsrc
 Source tree used for building kernel module packages (%{name}-kmod)
@@ -249,8 +247,7 @@ Requires:         %{name}%{?_isa} = %{?epoch}:%{version}
 Requires:         systemd
 # Mash can't handle noach package
 #BuildArch:        noarch
-Provides:         xorg-x11-drv-nvidia-power = %{?epoch}:%{version}
-Obsoletes:        xorg-x11-drv-nvidia-power < %{?epoch}:%{version}
+%{nv_serie_provide_conflict -s -power}
 
 %description power
 Advanced  power management, preserve memory allocation on suspend/resume.
